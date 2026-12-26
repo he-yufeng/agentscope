@@ -362,7 +362,9 @@ class TestZhipuStreamingToolCalls(unittest.IsolatedAsyncioTestCase):
         """A new id starts a new call; an id-less delta continues the last."""
 
         def tool_call(
-            tc_id: str | None, name: str | None, arguments: str
+            tc_id: str | None,
+            name: str | None,
+            arguments: str,
         ) -> SimpleNamespace:
             call = SimpleNamespace(
                 id=tc_id,
@@ -372,7 +374,8 @@ class TestZhipuStreamingToolCalls(unittest.IsolatedAsyncioTestCase):
             return call
 
         def chunk(
-            tool_calls: list[SimpleNamespace], finish_reason: str | None = None
+            tool_calls: list[SimpleNamespace],
+            finish_reason: str | None = None,
         ) -> SimpleNamespace:
             delta = SimpleNamespace(
                 content=None,
@@ -383,7 +386,7 @@ class TestZhipuStreamingToolCalls(unittest.IsolatedAsyncioTestCase):
                 id="req-1",
                 usage=None,
                 choices=[
-                    SimpleNamespace(finish_reason=finish_reason, delta=delta)
+                    SimpleNamespace(finish_reason=finish_reason, delta=delta),
                 ],
             )
 
